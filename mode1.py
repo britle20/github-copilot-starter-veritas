@@ -18,3 +18,31 @@
 # Paste Gemini's code below this line:
 # ------------------------------------------------------------------
 
+import pandas as pd
+import matplotlib.pyplot as plt
+import io
+
+# The CSV data provided
+csv_data = """activity,hours
+Sleep,7
+Study,4
+Meals,1.5
+Exercise,0.5
+Leisure,3
+Other,8"""
+
+# Read the data into a pandas DataFrame
+df = pd.read_csv(io.StringIO(csv_data))
+
+# Create the bar chart
+plt.bar(df['activity'], df['hours'], color='skyblue', edgecolor='black')
+
+# Add the chart title and labels
+plt.title('My Day')
+plt.xlabel('Activity')
+plt.ylabel('Hours')
+
+# Save the figure as mode1.png
+plt.tight_layout()
+plt.savefig('mode1.png')
+plt.close()
